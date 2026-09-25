@@ -1,0 +1,64 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
+}
+
+.app {
+  text-align: center;
+  padding: 20px;
+}
+
+.contador {
+  background-color: white;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.valor {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.botoes button {
+  font-size: 18px;
+  padding: 8px 16px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 5px;
+  background-color: #1976d2;
+  color: white;
+  cursor: pointer;
+}
+
+.botoes button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.campos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo input {
+  width: 80px;
+  padding: 5px;
+  text-align: center;
+}
+
+.erro {
+  color: red;
+  font-weight: bold;
+}
