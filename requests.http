@@ -1,0 +1,316 @@
+# Requisicoes para testar a API (extensao REST Client do VS Code)
+# Rodar na ordem com o banco vazio, assim os ids batem
+
+@url = http://localhost:3000
+
+### ---------- AUTORES ----------
+
+### cadastrar autor (201)
+POST {{url}}/autores
+Content-Type: application/json
+
+{
+  "nome": "Machado de Assis"
+}
+
+### cadastrar outro autor (201)
+POST {{url}}/autores
+Content-Type: application/json
+
+{
+  "nome": "Clarice Lispector"
+}
+
+### erro: nome vazio (400)
+POST {{url}}/autores
+Content-Type: application/json
+
+{
+  "nome": ""
+}
+
+### listar autores (200)
+GET {{url}}/autores
+
+
+### ---------- CATEGORIAS ----------
+
+### cadastrar categoria (201)
+POST {{url}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "Romance"
+}
+
+### cadastrar outra categoria (201)
+POST {{url}}/categorias
+Content-Type: application/json
+
+{
+  "nome": "Ficção"
+}
+
+### erro: sem o nome (400)
+POST {{url}}/categorias
+Content-Type: application/json
+
+{}
+
+### listar categorias (200)
+GET {{url}}/categorias
+
+
+### ---------- LIVROS ----------
+
+### cadastrar livro 1 (201)
+POST {{url}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "anoPublicacao": 1899,
+  "exemplares": 2,
+  "autorId": 1,
+  "categoriaId": 1
+}
+
+### cadastrar livro 2, so com 1 exemplar (201)
+POST {{url}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "A Hora da Estrela",
+  "anoPublicacao": 1977,
+  "exemplares": 1,
+  "autorId": 2,
+  "categoriaId": 2
+}
+
+### cadastrar livro 3 (201)
+POST {{url}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Memórias Póstumas de Brás Cubas",
+  "anoPublicacao": 1881,
+  "exemplares": 3,
+  "autorId": 1,
+  "categoriaId": 1
+}
+
+### cadastrar livro 4 (201)
+POST {{url}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Quincas Borba",
+  "anoPublicacao": 1891,
+  "exemplares": 1,
+  "autorId": 1,
+  "categoriaId": 1
+}
+
+### erro: autor que nao existe (404)
+POST {{url}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "Livro qualquer",
+  "exemplares": 1,
+  "autorId": 99,
+  "categoriaId": 1
+}
+
+### erro: dados invalidos (400)
+POST {{url}}/livros
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "exemplares": 0
+}
+
+### listar livros (200)
+GET {{url}}/livros
+
+### filtrar por categoria e autor (200)
+GET {{url}}/livros?categoria=1&autor=1
+
+### so os disponiveis (200)
+GET {{url}}/livros?disponivel=true
+
+### erro: filtro invalido (400)
+GET {{url}}/livros?disponivel=talvez
+
+### detalhe do livro com autor e categoria (200)
+GET {{url}}/livros/1
+
+### erro: id nao numerico (400)
+GET {{url}}/livros/abc
+
+### erro: livro nao existe (404)
+GET {{url}}/livros/99
+
+### alterar livro (200)
+PATCH {{url}}/livros/3
+Content-Type: application/json
+
+{
+  "exemplares": 4
+}
+
+### erro: alterar livro que nao existe (404)
+PATCH {{url}}/livros/99
+Content-Type: application/json
+
+{
+  "titulo": "Teste"
+}
+
+
+### ---------- LEITORES ----------
+
+### cadastrar leitor 1 (201)
+POST {{url}}/leitores
+Content-Type: application/json
+
+{
+  "nome": "Ana Souza",
+  "matricula": "2026001",
+  "email": "ana.souza@escola.com"
+}
+
+### cadastrar leitor 2 (201)
+POST {{url}}/leitores
+Content-Type: application/json
+
+{
+  "nome": "Bruno Lima",
+  "matricula": "2026002",
+  "email": "bruno.lima@escola.com"
+}
+
+### erro: matricula repetida (409)
+POST {{url}}/leitores
+Content-Type: application/json
+
+{
+  "nome": "Outro Aluno",
+  "matricula": "2026001",
+  "email": "outro@escola.com"
+}
+
+### erro: email invalido (400)
+POST {{url}}/leitores
+Content-Type: application/json
+
+{
+  "nome": "Outro Aluno",
+  "matricula": "2026010",
+  "email": "nao-e-email"
+}
+
+### listar leitores (200)
+GET {{url}}/leitores
+
+
+### ---------- EMPRESTIMOS ----------
+
+### emprestimo 1: Ana pega o livro 2 (201)
+POST {{url}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 2,
+  "leitorId": 1
+}
+
+### R1 - livro 2 so tem 1 exemplar e ja saiu (409 SEM_EXEMPLAR)
+POST {{url}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 2,
+  "leitorId": 2
+}
+
+### emprestimo 2: Ana pega o livro 1 (201)
+POST {{url}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 1,
+  "leitorId": 1
+}
+
+### emprestimo 3: Ana pega o livro 3 (201)
+POST {{url}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 3,
+  "leitorId": 1
+}
+
+### R2 - Ana ja tem 3 em aberto (409 LIMITE_EMPRESTIMOS)
+POST {{url}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 4,
+  "leitorId": 1
+}
+
+### erro: leitor nao existe (404)
+POST {{url}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 1,
+  "leitorId": 99
+}
+
+### R3 - a data prevista nao pode vir do cliente (400)
+POST {{url}}/emprestimos
+Content-Type: application/json
+
+{
+  "livroId": 1,
+  "leitorId": 2,
+  "dataPrevista": "2030-01-01"
+}
+
+### emprestimos da Ana em aberto (200)
+GET {{url}}/leitores/1/emprestimos?status=aberto
+
+### erro: leitor nao existe (404)
+GET {{url}}/leitores/99/emprestimos
+
+### R6 - livro 2 esta emprestado, nao pode excluir (409)
+DELETE {{url}}/livros/2
+
+### devolver o emprestimo 1 (200)
+PATCH {{url}}/emprestimos/1/devolucao
+
+### R5 - devolver de novo (409 JA_DEVOLVIDO)
+PATCH {{url}}/emprestimos/1/devolucao
+
+### erro: emprestimo nao existe (404)
+PATCH {{url}}/emprestimos/99/devolucao
+
+### R4 - multa por atraso
+# como a data prevista e calculada pela API, pra testar o atraso
+# mudei a data direto no banco antes de devolver:
+#   UPDATE emprestimos SET data_prevista = CURRENT_DATE - 5 WHERE id = 2;
+# depois disso a devolucao volta com multa = 5 (R$ 1,00 por dia)
+PATCH {{url}}/emprestimos/2/devolucao
+
+### todos os emprestimos da Ana (200)
+GET {{url}}/leitores/1/emprestimos
+
+### excluir livro sem emprestimo (204)
+DELETE {{url}}/livros/4
+
+### erro: excluir livro que nao existe (404)
+DELETE {{url}}/livros/99
