@@ -1,36 +1,13 @@
 # Validação de nome em tempo real
 
-Tarefa de JavaScript e DOM. A página tem um campo de nome que é validado enquanto a pessoa digita, com JavaScript puro para mexer no DOM e Tailwind CSS para o visual.
-
-Para o exercício ficar mais completo, usei como tema a inscrição de um evento (DevWeek 2026), e o crachá do participante vai sendo montado ao lado conforme os campos são preenchidos.
+Nessa tarefa o objetivo foi validar o nome enquanto a pessoa digita, usando JavaScript puro para mexer no DOM e o Tailwind para o visual. Usei como tema a inscrição de um evento, então do lado do formulário tem um crachá que vai sendo montado conforme os campos são preenchidos.
 
 ## Como rodar
 
-Não precisa instalar nada, é só abrir o `index.html` no navegador. O Tailwind vem pela CDN, então precisa estar com internet.
+É só abrir o `index.html` no navegador. O Tailwind vem pela CDN, então precisa estar com internet.
 
-## O que foi pedido
+## Como funciona
 
-| Etapa | Onde está |
-| --- | --- |
-| Input e parágrafo para a mensagem | `index.html`, `#nome` e `#mensagem-nome` |
-| Estilo com Tailwind | borda (`border-2`), padding (`px-4 py-3`) e espaçamento (`space-y-2`, `gap-2`) |
-| Seleção dos elementos | `querySelector` no começo do `js/script.js` |
-| Evento de digitação | `inputNome.addEventListener('input', validarNome)` |
-| Validação | menos de 3 caracteres mostra a mensagem de erro com borda vermelha, senão mostra sucesso com borda verde |
+O `index.html` tem o input do nome e um parágrafo embaixo para a mensagem. No `js/script.js` os dois são pegos com `querySelector` e o input ganha um `addEventListener` no evento `input`, que roda a cada letra digitada. A função de validar (`validarNome`) confere o tamanho do nome depois do `trim()`, e se tiver menos de 3 caracteres mostra "Curto demais!" com a borda vermelha, senão mostra "Nome válido!" com a borda verde. As cores mudam trocando as classes do Tailwind com `classList.toggle`.
 
-As cores mudam trocando as classes do Tailwind com `classList`, sem mexer no `style` direto. O nome passa por um `trim()` antes da validação, para espaço não contar como letra.
-
-## Extras
-
-- Três barrinhas embaixo do nome, que acendem uma por caractere até chegar no mínimo, e um contador de caracteres.
-- Validação do e-mail em tempo real, do mesmo jeito que o nome.
-- Crachá com as iniciais, o nome e o e-mail, que só fica "pronto" quando os dois campos estão certos.
-- Animação de entrada nos cards.
-- Tema claro e escuro, com a escolha salva no `localStorage` para continuar igual quando a página é recarregada.
-
-## Estrutura
-
-```
-index.html      página com o formulário e o crachá
-js/script.js    seleção dos elementos, eventos e validação
-```
+Como extra coloquei três barrinhas embaixo do nome, que acendem uma por letra até chegar no mínimo, a validação do e-mail no mesmo esquema do nome e o crachá, que mostra as iniciais, o nome e o e-mail e só fica pronto quando os dois campos estão certos. Também tem uma animação de entrada nos cards e o botão de tema claro e escuro, que salva a escolha no `localStorage` para continuar igual quando a página é recarregada.

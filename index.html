@@ -53,7 +53,7 @@
       <h1 class="mt-2 text-3xl font-bold">Monte seu crachá</h1>
       <p class="mt-2 text-slate-500 dark:text-slate-400">Digite seus dados e veja o crachá ficando pronto enquanto você escreve.</p>
 
-      <form class="mt-8 space-y-6" novalidate>
+      <form class="mt-8 space-y-6">
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <label for="nome" class="font-medium">Nome</label>
@@ -61,7 +61,7 @@
           </div>
 
           <input id="nome" type="text" autocomplete="name" placeholder="Como você quer ser chamado?"
-            class="w-full rounded-xl border-2 border-slate-300 bg-transparent px-4 py-3 outline-none transition-colors duration-300 dark:border-slate-700">
+            class="w-full rounded-xl border-2 border-slate-300 bg-transparent px-4 py-3 outline-none transition duration-300 focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700">
 
           <!-- uma barrinha para cada caractere do mínimo -->
           <div class="flex gap-2" aria-hidden="true">
@@ -74,17 +74,17 @@
         </div>
 
         <div class="space-y-2">
-          <label for="email" class="font-medium">E-mail</label>
+          <label for="email" class="block font-medium">E-mail</label>
 
           <input id="email" type="email" autocomplete="email" placeholder="voce@email.com"
-            class="w-full rounded-xl border-2 border-slate-300 bg-transparent px-4 py-3 outline-none transition-colors duration-300 dark:border-slate-700">
+            class="w-full rounded-xl border-2 border-slate-300 bg-transparent px-4 py-3 outline-none transition duration-300 focus:ring-4 focus:ring-indigo-500/20 dark:border-slate-700">
 
           <p id="mensagem-email" class="text-sm text-slate-500 dark:text-slate-400" aria-live="polite">Vamos mandar a confirmação por aqui.</p>
         </div>
       </form>
     </section>
 
-    <section aria-label="Prévia do crachá" class="animate-entrar flex justify-center [animation-delay:200ms]">
+    <section aria-label="Prévia do crachá" class="animate-entrar flex justify-center">
       <article id="cracha" class="w-72 -rotate-3 overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-slate-200 transition duration-500 dark:bg-slate-900 dark:ring-slate-800">
         <div class="bg-indigo-600 px-6 pb-5 pt-4 text-white">
           <!-- furo do cordão -->
@@ -96,11 +96,12 @@
         <div class="flex flex-col items-center px-6 py-8 text-center">
           <div id="cracha-iniciais" class="flex size-24 items-center justify-center rounded-full bg-linear-to-br from-indigo-500 to-sky-400 text-3xl font-bold text-white shadow-lg">?</div>
 
-          <h2 id="cracha-nome" class="mt-5 break-all text-xl font-bold">Seu nome aqui</h2>
-          <p id="cracha-email" class="mt-1 break-all text-sm text-slate-500 dark:text-slate-400">voce@email.com</p>
+          <h2 id="cracha-nome" class="mt-5 wrap-break-word text-xl font-bold">Seu nome aqui</h2>
+          <p id="cracha-email" class="mt-1 wrap-break-word text-sm text-slate-500 dark:text-slate-400">voce@email.com</p>
 
           <div class="mt-6 w-full border-t-2 border-dashed border-slate-200 pt-6 dark:border-slate-800">
-            <span id="cracha-status" class="rounded-full bg-amber-100 px-4 py-1.5 text-sm font-semibold text-amber-700 transition-colors duration-300 dark:bg-amber-500/15 dark:text-amber-300">Aguardando dados</span>
+            <span id="status-aguardando" class="rounded-full bg-amber-100 px-4 py-1.5 text-sm font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">Aguardando dados</span>
+            <span id="status-pronto" class="hidden rounded-full bg-emerald-100 px-4 py-1.5 text-sm font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">Crachá pronto</span>
           </div>
         </div>
       </article>
@@ -109,7 +110,7 @@
   </main>
 
   <footer class="pb-8 text-center text-sm text-slate-400">
-    Gustavo Conte · Projeto e Desenvolvimento de Sistemas Web · UTFPR
+    Gustavo Conte - Projeto e Desenvolvimento de Sistemas Web - UTFPR
   </footer>
 
   <script src="js/script.js"></script>
