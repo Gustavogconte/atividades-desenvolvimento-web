@@ -10,10 +10,7 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Conecta",
-    template: "%s | Conecta",
-  },
+  title: "Conecta",
   description: "Pequeno sistema de usuários feito com Next.js, useState, useEffect e rotas.",
 };
 
@@ -24,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={geist.variable}>
       <body className="flex min-h-screen flex-col bg-zinc-50 text-zinc-800 antialiased">
         <Navbar />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 overflow-x-clip px-4">{children}</main>
         <Rodape />
       </body>
     </html>

@@ -26,9 +26,9 @@ export default function Usuarios() {
     };
   }, []);
 
-  // a lista filtrada é calculada a partir dos estados, não precisa de outro useState
+  // lista que aparece na tela, já com a busca e o filtro
   const filtrados = usuarios.filter((usuario) => {
-    const texto = busca.toLowerCase();
+    const texto = busca.trim().toLowerCase();
     const bateBusca =
       usuario.nome.toLowerCase().includes(texto) ||
       usuario.email.toLowerCase().includes(texto) ||
@@ -78,8 +78,8 @@ export default function Usuarios() {
             disabled={carregando}
             className={
               area === areaEscolhida
-                ? "rounded-full bg-zinc-900 px-4 py-1.5 text-sm font-medium text-white"
-                : "rounded-full bg-white px-4 py-1.5 text-sm font-medium text-zinc-600 ring-1 ring-zinc-200 transition hover:bg-zinc-100 disabled:opacity-50"
+                ? "cursor-pointer rounded-full bg-zinc-900 px-4 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+                : "cursor-pointer rounded-full bg-white px-4 py-1.5 text-sm font-medium text-zinc-600 ring-1 ring-zinc-200 transition hover:bg-zinc-100 disabled:opacity-50"
             }
           >
             {area}
@@ -104,7 +104,7 @@ export default function Usuarios() {
           <button
             type="button"
             onClick={limparFiltros}
-            className="mt-6 rounded-full bg-zinc-900 px-5 py-2.5 font-semibold text-white transition hover:bg-zinc-700"
+            className="mt-6 cursor-pointer rounded-full bg-zinc-900 px-5 py-2.5 font-semibold text-white transition hover:bg-zinc-700"
           >
             Limpar filtros
           </button>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sobre",
+  title: "Sobre - Conecta",
 };
 
 const rotas = [

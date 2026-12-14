@@ -35,8 +35,8 @@ export default function Destaque() {
           <EtiquetaArea area={usuario.area} />
         </div>
 
-        {/* o key muda junto com o usuário, então o React recria o bloco e a animação roda de novo */}
-        <div key={usuario.id} className="flex animate-aparecer items-center gap-5 p-6">
+        {/* com o key o bloco é recriado a cada troca, aí a animação roda de novo */}
+        <div key={usuario.id} className="flex min-h-44 animate-aparecer items-center gap-5 p-6">
           <Avatar nome={usuario.nome} area={usuario.area} grande />
           <div>
             <p className="text-xl font-bold text-zinc-900">{usuario.nome}</p>
@@ -57,12 +57,16 @@ export default function Destaque() {
             type="button"
             onClick={() => setIndice(i)}
             aria-label={`Mostrar ${u.nome}`}
-            className={
-              i === indice
-                ? "h-2 w-6 rounded-full bg-zinc-900 transition-all"
-                : "size-2 rounded-full bg-zinc-300 transition-all hover:bg-zinc-400"
-            }
-          />
+            className="flex h-6 cursor-pointer items-center px-1"
+          >
+            <span
+              className={
+                i === indice
+                  ? "h-2 w-6 rounded-full bg-zinc-900 transition-all"
+                  : "size-2 rounded-full bg-zinc-300 transition-all hover:bg-zinc-400"
+              }
+            />
+          </button>
         ))}
       </div>
     </div>

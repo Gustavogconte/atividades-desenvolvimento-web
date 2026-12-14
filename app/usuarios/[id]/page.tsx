@@ -10,7 +10,7 @@ import { coresArea, usuariosMock, type Usuario } from "@/dados/usuarios";
 export default function DetalheUsuario() {
   // pega o id da URL, ex: /usuarios/3 -> params.id = "3"
   const params = useParams<{ id: string }>();
-  const id = Number(params.id);
+  const id = params.id;
 
   const [usuario, setUsuario] = useState<Usuario | null>(null);
   const [carregando, setCarregando] = useState(true);
@@ -21,7 +21,7 @@ export default function DetalheUsuario() {
     console.log("abriu o usuário " + id);
 
     const timer = setTimeout(() => {
-      const encontrado = usuariosMock.find((u) => u.id === id);
+      const encontrado = usuariosMock.find((u) => u.id === Number(id));
       setUsuario(encontrado ?? null);
       setCarregando(false);
     }, 400);
@@ -56,7 +56,7 @@ export default function DetalheUsuario() {
       <div className="py-24 text-center">
         <p className="text-8xl font-bold text-zinc-200">?</p>
         <h1 className="mt-4 text-2xl font-bold text-zinc-900">Usuário não encontrado</h1>
-        <p className="mt-2 text-zinc-500">Não existe nenhum usuário com o id &quot;{params.id}&quot;.</p>
+        <p className="mt-2 text-zinc-500">Não existe nenhum usuário com o id {id}.</p>
         <Link
           href="/usuarios"
           className="mt-8 inline-block rounded-full bg-zinc-900 px-6 py-3 font-semibold text-white transition hover:bg-zinc-700"
